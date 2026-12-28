@@ -1,6 +1,6 @@
 {
   "name": "@mdsohail99/opencode-agent-teams",
-  "version": "2.1.2",
+  "version": "2.2.0",
   "description": "Native Agent-Teams orchestration plugin for OpenCode v2",
   "type": "module",
   "bin": {

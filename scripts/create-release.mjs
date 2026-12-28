@@ -55,7 +55,7 @@ const repoName = "opencode-agent-teams"
 
 const releaseBody = `# ⚡ OpenCode Agent-Teams (${tagName})
 
-Native multi-agent hierarchical swarms, 2-tier subagent depth, and automated Git worktree sandboxing for OpenCode v2 (\`@opencode/cli@2.3.2\`).
+Native multi-agent hierarchical swarms, 2-tier subagent depth, and automated Git worktree sandboxing for OpenCode v2 (\`>=2.6.7 <3\`).
 
 NPM Package: [\`${pkg.name}\`](https://www.npmjs.com/package/${pkg.name})
 
@@ -99,7 +99,7 @@ async function run() {
   const payload = {
     tag_name: tagName,
     target_commitish: "main",
-    name: `${tagName} — OpenCode v2.3.2 Engine Alignment, 2-Tier Swarms & Instant CLI Installer`,
+    name: `${tagName} — OpenCode 2.6.7+ Hardening, Worktree Safety & CLI Installer Fixes`,
     body: releaseBody,
     draft: false,
     prerelease: false,

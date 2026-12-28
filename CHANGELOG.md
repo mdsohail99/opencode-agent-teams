@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v1.0.0
 
 ---
 
-## [Unreleased]
+## [2.2.0] - 2026-12-28
 
 ### Fixed
 - Teammates are now called by the exact name OpenCode knows (agent name mapping), so specialists actually start on OpenCode 2.6.7.
