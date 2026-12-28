@@ -1,6 +1,7 @@
 import { Schema } from "effect"
 import type { Plugin } from "@opencode/plugin"
 import { globalTracker } from "../state/tracker.js"
+import { errorText, findFailure } from "./failure.js"
 
 export const BroadcastInput = Schema.Struct({
   message: Schema.String.annotate({
@@ -36,23 +37,40 @@ export function createBroadcastTool(ctx: Plugin.Context) {
         }
       }
 
+      const label = (m: (typeof running)[number]) =>
+        `${m.teamName} (${m.agentDisplayName || m.agentType})`
+
       const results = await Promise.allSettled(
         running.map(async (m) => {
-          await ctx.session.prompt({
+          const result = await ctx.session.prompt({
             sessionID: m.sessionId,
-            prompt: `[Broadcast from Orchestrator]: ${input.message}`,
+            text: `[Broadcast from Orchestrator]: ${input.message}`,
           } as any)
-          return m.teamName
+          // A prompt can resolve while still carrying a failure signal
+          // (outcome "failed"/"error" or an error field). That counts as
+          // failed delivery, same as delegate treats it.
+          const failure = findFailure(result)
+          if (failure) throw new Error(failure)
+          return m
         }),
       )
 
-      const notified = results
-        .filter((r) => r.status === "fulfilled")
-        .map((_, i) => running[i].teamName)
+      const notified: string[] = []
+      const failed: string[] = []
+      results.forEach((r, i) => {
+        if (r.status === "fulfilled") {
+          notified.push(label(running[i]))
+        } else {
+          failed.push(`${label(running[i])}: ${errorText(r.reason)}`)
+        }
+      })
 
-      return {
-        content: `Broadcast delivered to ${notified.length} teammate(s): ${notified.join(", ")}`,
+      let content = `Broadcast delivered to ${notified.length} teammate(s)`
+      if (notified.length > 0) content += `: ${notified.join(", ")}`
+      if (failed.length > 0) {
+        content += `\nBroadcast failed for ${failed.length} teammate(s): ${failed.join("; ")}`
       }
+      return { content }
     },
   }
 }

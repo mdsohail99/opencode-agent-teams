@@ -18,3 +18,6 @@ reference/
 CURRENT_ISSUES.md
 WORK_LOG.md
 UPSTREAM_WORKFLOW.md
+
+# Agent Teams worktrees
+.opencode/worktrees/

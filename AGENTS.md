@@ -17,7 +17,7 @@ The primary entry point is the root orchestrator: `agent-teams`.
 OpenCode v2 natively supports nested subagents up to `subagent_depth = 2` (configured in `opencode.json` via `"experimental": { "subagent_depth": 2 }`):
 - **Depth 0 (Root Orchestrator):** `agent-teams` orchestrates high-level departmental workflows, monitors progress, and resolves cross-department blockers.
 - **Depth 1 (Department Leads):** Department Leads (`backend`, `frontend`, `security`, `qa`, `devops`, `ai-data`) receive departmental scopes and dispatch specialists via `team_delegate` or native `subagent` tools.
-- **Depth 2 (Domain Specialists):** 68 domain specialists (e.g. `backend-architect`, `frontend-developer`, `database-optimizer`, `api-tester`, `a11y-auditor`) execute focused implementation, testing, or auditing tasks inside isolated Git worktrees.
+- **Depth 2 (Domain Specialists):** 67 domain specialists (e.g. `backend-architect`, `frontend-developer`, `database-optimizer`, `api-tester`, `a11y-auditor`) execute focused implementation, testing, or auditing tasks inside isolated Git worktrees.
 
 ---
 
@@ -49,7 +49,7 @@ When `agent-teams` receives an `ESCALATE: <dept>` result from a lead:
 1. **Parallel Independent Fan-Out:**
    When independent departmental requirements exist (e.g. Backend API endpoints in `src/routes/` and Frontend UI in `src/components/`), `agent-teams` dispatches both leads concurrently in the same turn.
 2. **Isolated Git Worktrees (`worktree: true`):**
-   Mutating tasks execute in dedicated `swarm/<team>-<task_id>` branches within isolated worktrees. Once changes are verified, they are committed and merged back into the base working branch automatically.
+   Mutating tasks execute in dedicated `agent/<team>-<task_id>` branches within isolated worktrees. Once changes are verified, they are committed and merged back into the base working branch automatically.
 3. **Strict Read-Only Mode (`worktree: false`):**
    For architectural audits, code reviews, and testability evaluations, tasks execute in-place read-only without creating worktree directories or Git commits.
 

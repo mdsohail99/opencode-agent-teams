@@ -2,6 +2,7 @@ import { Schema } from "effect"
 import type { Plugin } from "@opencode/plugin"
 import { globalTracker } from "../state/tracker.js"
 import { WorktreeManager } from "../worktree/manager.js"
+import { resolveBaseDir } from "./base-dir.js"
 
 export const TerminateInput = Schema.Struct({
   target: Schema.String.annotate({
@@ -37,7 +38,8 @@ export function createTerminateTool(ctx: Plugin.Context) {
       }
 
       const terminated: string[] = []
-      const baseDir = process.cwd()
+      const preserved: string[] = []
+      const baseDir = resolveBaseDir(ctx)
 
       for (const member of targets) {
         try {
@@ -47,11 +49,16 @@ export function createTerminateTool(ctx: Plugin.Context) {
         } catch {}
 
         if (member.worktreePath && member.worktreeBranch) {
-          await WorktreeManager.discardSandbox(baseDir, {
+          const discard = await WorktreeManager.discardSandbox(baseDir, {
             worktreePath: member.worktreePath,
             branchName: member.worktreeBranch,
-            baseBranch: "main",
+            baseBranch: member.worktreeBaseBranch || "main",
           })
+          if (discard.preservedWorktree || discard.preservedBranch) {
+            preserved.push(
+              `${member.teamName} (${member.id}): ${discard.reason || `preserved ${member.worktreeBranch}`}`,
+            )
+          }
         }
 
         globalTracker.update(member.sessionId, {
@@ -62,9 +69,13 @@ export function createTerminateTool(ctx: Plugin.Context) {
         terminated.push(`${member.teamName} (${member.id})`)
       }
 
-      return {
-        content: `Terminated and cleaned up ${terminated.length} teammate(s): ${terminated.join(", ")}`,
-      }
+      const summary =
+        preserved.length > 0
+          ? `Terminated ${terminated.length} teammate(s): ${terminated.join(", ")}\n` +
+            `Preserved worktree/branch for ${preserved.length} teammate(s): ${preserved.join("; ")}`
+          : `Terminated and cleaned up ${terminated.length} teammate(s): ${terminated.join(", ")}`
+
+      return { content: summary }
     },
   }
 }

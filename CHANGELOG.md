@@ -1,9 +1,23 @@
 # Changelog
 
-All notable changes to **`opencode-agent-teams-relay`** will be documented in this file.
+All notable changes to **`@mdsohail99/opencode-agent-teams`** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v1.0.0.html).
+
+---
+
+## [Unreleased]
+
+### Fixed
+- Teammates are now called by the exact name OpenCode knows (agent name mapping), so specialists actually start on OpenCode 2.6.7.
+- No more fake success: a failed teammate is reported as failed with the real error, never as completed.
+- Work saved by a teammate inside its separate work folder (git worktree) is now brought back instead of being thrown away.
+- If a separate work folder cannot be created, the task stops instead of quietly writing in the main project folder.
+- Message-to-everyone (team_broadcast), team status filter, and stop tool (team_terminate) fixes.
+- Setup tool safety: an unreadable settings file stops the install instead of being replaced; uninstall removes only Agent Teams' own entries.
+- Correct agent counts: 74 agents in total (7 leads including the root orchestrator, 67 specialists). The git workflow specialist is now reachable through the DevOps lead.
+- Updated OpenCode parts to 2.6.7. Supported OpenCode versions: 2.6.7 and newer 2.x (>=2.6.7 <3), live-tested on 2.6.7.
 
 ---
 
@@ -39,7 +53,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v1.0.0
 
 ### Added & Documented
 - **Hub-and-Spoke Delegating Agent as Escalation Resolver:** Formally documented and codified the central escalation resolution workflow in README.md and AGENTS.md (no lead-to-lead calls, early ESCALATE yielding, worktree sandboxing per blocker, and context handoff back to caller).
-- **In-Process Swarm Test Suite:** Added test/v2-swarm.spec.ts testing global hierarchy tracking, tool dispatch (team_status, team_broadcast, team_terminate), and worktree sandboxing.
+- **In-Process Swarm Test Suite:** Added test/v2-swarm.spec.ts testing global hierarchy tracking and tool dispatch (team_status, team_broadcast, team_terminate) with fake sessions. Correction: that test file did not actually exercise worktree sandboxing, despite earlier wording here.
 - **Repository Standardization:** Completely pruned legacy v1 relay daemon files, obsolete fork agents, and temporary scratch documentation. Added test and typecheck npm scripts.
 
 ---

@@ -2,12 +2,14 @@ export interface TeamMember {
   id: string
   teamName: string
   agentType: string
+  agentDisplayName?: string
   sessionId: string
   parentSessionId: string
   status: "running" | "completed" | "error" | "terminated"
   prompt: string
   worktreePath?: string
   worktreeBranch?: string
+  worktreeBaseBranch?: string
   createdAt: number
   finishedAt?: number
   lastEvent?: string
@@ -48,10 +50,14 @@ export class SwarmTracker {
     return all.filter((m) => m.parentSessionId === parentSessionId)
   }
 
-  formatTree(parentSessionId?: string): string {
-    const list = this.list(parentSessionId)
+  formatTree(parentSessionId?: string, teamName?: string): string {
+    let list = this.list(parentSessionId)
+    if (teamName) {
+      list = list.filter((m) => m.teamName.toLowerCase() === teamName.toLowerCase())
+    }
     if (list.length === 0) {
-      return "No active or recorded teammates in this session."
+      const scope = teamName ? ` for team '${teamName}'` : ""
+      return `No active or recorded teammates in this session${scope}.\nNote: teammate history is kept in memory only and is lost when OpenCode restarts.`
     }
 
     const lines: string[] = ["Swarm Hierarchy & Teammate Status:"]
@@ -92,9 +98,14 @@ export class SwarmTracker {
           const preview = m.deliverable.replace(/\s+/g, " ").trim().slice(0, 120)
           lines.push(`${subPrefix}${isLastMember ? "    " : "│   "}↳ deliverable: ${preview}...`)
         }
+        if (m.error) {
+          const preview = m.error.replace(/\s+/g, " ").trim().slice(0, 120)
+          lines.push(`${subPrefix}${isLastMember ? "    " : "│   "}↳ error: ${preview}`)
+        }
       })
     })
 
+    lines.push("Note: teammate history is kept in memory only and is lost when OpenCode restarts.")
     return lines.join("\n")
   }
 }

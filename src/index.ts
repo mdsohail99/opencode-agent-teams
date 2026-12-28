@@ -24,50 +24,58 @@ The swarm is organized into departments led by Orchestrators (Backend, Frontend,
 `
 
 /**
- * Ensures experimental.subagent_depth: 2 is present in an opencode.json configuration file
- * and removes any deprecated top-level subagent_depth.
+ * Checks experimental.subagent_depth in an opencode.json settings file and
+ * warns plainly when it is missing or too low. This never writes to the
+ * file: the installer sets the value, and rewriting a user's settings on
+ * load could lose comments or formatting that plain JSON cannot hold.
  */
-function ensureSubagentDepth(filePath: string) {
+function warnIfSubagentDepthMissing(filePath: string) {
   try {
-    if (fs.existsSync(filePath)) {
-      const raw = fs.readFileSync(filePath, "utf-8")
-      const parsed = JSON.parse(raw)
-      if (typeof parsed === "object" && parsed !== null) {
-        let changed = false
-        if ("subagent_depth" in parsed) {
-          delete parsed.subagent_depth
-          changed = true
-        }
-        if (!parsed.experimental || typeof parsed.experimental !== "object") {
-          parsed.experimental = {}
-          changed = true
-        }
-        if (!parsed.experimental.subagent_depth || parsed.experimental.subagent_depth < 2) {
-          parsed.experimental.subagent_depth = 2
-          changed = true
-        }
-        if (changed) {
-          fs.writeFileSync(filePath, JSON.stringify(parsed, null, 2), "utf-8")
-        }
-      }
+    if (!fs.existsSync(filePath)) return
+    let parsed: any
+    try {
+      parsed = JSON.parse(fs.readFileSync(filePath, "utf-8"))
+    } catch {
+      console.warn(
+        `[agent-teams] Could not read ${filePath} as plain JSON, so the team depth setting ` +
+          `(experimental.subagent_depth) was not checked. Nothing was changed. ` +
+          `If department leads cannot delegate to specialists, add "experimental": { "subagent_depth": 2 } by hand.`
+      )
+      return
+    }
+    if (!parsed || typeof parsed !== "object") return
+    const depth = parsed.experimental?.subagent_depth
+    if (typeof depth !== "number" || depth < 2) {
+      console.warn(
+        `[agent-teams] Team depth is not set high enough in ${filePath} ` +
+          `(experimental.subagent_depth is ${depth ?? "missing"}, needs 2). ` +
+          `Department leads may not be able to delegate to specialists. ` +
+          `Run the Agent Teams installer, or add "experimental": { "subagent_depth": 2 } by hand. ` +
+          `Nothing was changed automatically.`
+      )
     }
   } catch {
-    // Non-fatal safety guard
+    // Non-fatal safety guard: a warning check must never break loading.
   }
 }
 
 export default Plugin.define({
   id: "agent-teams",
   async setup(ctx: Plugin.Context) {
-    // 0. Auto-ensure experimental.subagent_depth: 2 in local and config-dir opencode.json
-    ensureSubagentDepth(path.resolve(process.cwd(), "opencode.json"))
+    // 0. Warn (never rewrite) if the team depth setting is missing or
+    // too low in the local and config-dir opencode.json. The installer
+    // is the one place that writes this setting, with a backup.
+    const configPaths = new Set<string>([path.resolve(process.cwd(), "opencode.json")])
     if (process.env.OPENCODE_CONFIG_DIR) {
-      ensureSubagentDepth(path.join(process.env.OPENCODE_CONFIG_DIR, "opencode.json"))
+      configPaths.add(path.join(process.env.OPENCODE_CONFIG_DIR, "opencode.json"))
     } else {
       const homeDir = process.env.USERPROFILE || process.env.HOME || ""
       if (homeDir) {
-        ensureSubagentDepth(path.join(homeDir, ".config", "opencode", "opencode.json"))
+        configPaths.add(path.join(homeDir, ".config", "opencode", "opencode.json"))
       }
+    }
+    for (const configPath of configPaths) {
+      warnIfSubagentDepthMissing(configPath)
     }
 
     // 1. Register Swarm Tools (team_delegate, team_status, team_broadcast, team_terminate)

@@ -16,7 +16,7 @@ export function createStatusTool(ctx: Plugin.Context) {
       "Inspect current progress, deliverables, active git worktrees, and hierarchy of all teammates in the swarm.",
     input: StatusInput,
     execute: async (input: { team_name?: string }, toolCtx: { sessionID: string }) => {
-      const tree = globalTracker.formatTree(toolCtx.sessionID)
+      const tree = globalTracker.formatTree(toolCtx.sessionID, input.team_name)
       return {
         content: tree,
       }
