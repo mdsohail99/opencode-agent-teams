@@ -27,6 +27,7 @@ export function createDelegateTool(ctx: Plugin.Context) {
   return {
     id: "team_delegate",
     name: "team_delegate",
+    options: { codemode: false },
     description: "Delegate a task to a departmental teammate with optional git worktree sandboxing.",
     input: DelegateInput,
     execute: async (

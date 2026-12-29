@@ -14,12 +14,11 @@ export const AGENT_TEAMS_ORCHESTRATION_RULES = `
 The swarm is organized into departments led by Orchestrators (Backend, Frontend, Security, DevOps, AI & Data, QA).
 
 ## Swarm Protocol:
-1. Use \`team_delegate\` to dispatch tasks to specialists in dedicated, isolated git worktrees.
-2. Monitor progress non-blockingly using \`team_status\`.
-3. Broadcast steering guidance or updates using \`team_broadcast\`.
-4. Gracefully terminate tasks using \`team_terminate\`.
-5. Upon task completion, changes in the worktree are automatically committed and merged into the base branch.
-6. OpenCode hierarchical depth = 2 (subagent_depth: 2) enables Department Leads (Depth 1) to dispatch Domain Specialists (Depth 2).
+1. \`team_delegate\`, \`team_status\`, \`team_broadcast\` and \`team_terminate\` are direct tools; call them directly. Prefer \`team_delegate\` for file-writing work, separate folders (git worktrees), and tracked work. Native \`subagent and team_delegate agent_type\` is fine for read-only parallel leads/specialists.
+2. In \`subagent\` (\`agent\`) and \`team_delegate\` (\`agent_type\`), the name must be the exact display name (e.g. "Backend", "Backend Architect"), never a lowercase slug (never "backend" or "backend-architect"); slugs fail with "Unknown agent".
+3. Monitor progress non-blockingly using \`team_status\`; broadcast steering guidance with \`team_broadcast\`; gracefully terminate tasks with \`team_terminate\`.
+4. Upon task completion, changes in the worktree are automatically committed and merged into the base branch.
+5. Depth = 2 (subagent_depth: 2): root instructs leads, and leads must actually delegate to specialists, for large or multi-part scopes (in parallel where independent) instead of doing everything themselves. Small single-scope tasks may be done directly.
 <!-- agent-teams-orchestration:end -->
 `
 

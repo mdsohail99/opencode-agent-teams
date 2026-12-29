@@ -67,7 +67,7 @@ export function registerAgentTests(t: Harness): void {
   t.test("agents", "every permission reference points to an existing agent", async () => {
     const orchestrators = await loadAgents("orchestrators")
     const specialists = await loadAgents("specialists")
-    const known = new Set([...orchestrators, ...specialists].map((a) => a.slug))
+    const known = new Set([...orchestrators, ...specialists].map((a) => a.displayName))
     for (const lead of orchestrators) {
       for (const ref of lead.permissionRefs) {
         assert.ok(known.has(ref), `${lead.file} allows "${ref}", but no such agent file exists`)
@@ -83,13 +83,16 @@ export function registerAgentTests(t: Harness): void {
       if (lead.slug === "agent-teams") continue // root delegates to leads, not straight to specialists
       for (const ref of lead.permissionRefs) reachable.add(ref)
     }
-    const unreachable = specialists.map((s) => s.slug).filter((slug) => !reachable.has(slug))
+    const unreachable = specialists.map((s) => s.displayName).filter((name) => !reachable.has(name as string))
     assert.deepEqual(unreachable, [], `unreachable specialists: ${unreachable.join(", ")}`)
   })
 
   t.test("agents", "AGENT_NAMES exactly matches every agent frontmatter name, no extra or missing keys", async () => {
     const all = [...(await loadAgents("orchestrators")), ...(await loadAgents("specialists"))]
     assert.equal(all.length, 74, "74 agent files")
+    const names = all.map((a) => a.displayName)
+    assert.ok(names.every((n) => n && n.length > 0), "every agent has a display name")
+    assert.equal(new Set(names).size, names.length, "display names must be unique")
     const fileSlugs = all.map((a) => a.slug).sort()
     const mapKeys = Object.keys(AGENT_NAMES).sort()
     assert.deepEqual(mapKeys, fileSlugs, "name map keys must be exactly the agent file slugs")

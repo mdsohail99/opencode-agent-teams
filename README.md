@@ -66,8 +66,8 @@ flowchart TD
 
 In multi-agent swarms, letting specialists or leads call arbitrary peer agents causes unbounded circular recursion and write collisions. Agent-Teams enforces a strict **Hub-and-Spoke Management by Exception** protocol:
 
-1. **Strict Department Scoping:** Department Leads (`backend`, `frontend`, `qa`, etc.) can only dispatch their own subagent specialists. A lead *never* launches a peer department lead directly.
-2. **Management by Exception (`ESCALATE`):** If a lead encounters a cross-cutting blocker (e.g., `qa` detects an unhandled backend endpoint, or `frontend` requires a new authentication schema), the lead immediately returns:
+1. **Strict Department Scoping:** Department Leads (`Backend`, `Frontend`, `QA`, etc.) can only dispatch their own subagent specialists. A lead *never* launches a peer department lead directly.
+2. **Management by Exception (`ESCALATE`):** If a lead encounters a cross-cutting blocker (e.g., `QA` detects an unhandled backend endpoint, or `Frontend` requires a new authentication schema), the lead immediately returns:
    ```text
    ESCALATE: <dept> | WHAT: <need> | WHERE: <file/module> | CONTEXT: <work done + blocker details>
    ```
@@ -83,7 +83,7 @@ In multi-agent swarms, letting specialists or leads call arbitrary peer agents c
 * **🚀 100% In-Process Native Plugin**: Built directly on `@opencode/plugin@2.6.7` and `@opencode/client@2.6.7`. No external relay daemons, no background servers, no socket tokens, and zero orphaned processes.
 * **🌳 2-Level Hierarchical Swarms (`experimental.subagent_depth = 2`)**: Out-of-the-box support for nested multi-agent trees:
   * **Depth 0**: Root Orchestrator (`agent-teams`)
-  * **Depth 1**: Department Leads (`backend`, `frontend`, `security`, `qa`, `devops`, `ai-data`)
+  * **Depth 1**: Department Leads (`Backend`, `Frontend`, `Security`, `QA`, `DevOps`, `AI & Data`)
   * **Depth 2**: 67 Curated Domain Specialists (`backend-architect`, `api-tester`, `a11y-auditor`, `threat-detection-engineer`, etc.)
 * **🛡️ Automated Git Worktree Sandboxing**: Never suffer from file collisions when parallel agents write code. `team_delegate(worktree: true)` creates dedicated branches (`agent/...`), allows the agent to build and test in isolation, auto-commits verified changes, and merges back to your working branch cleanly.
 * **🛠️ Swarm Control Tooling**:
@@ -158,7 +158,7 @@ Add the plugin to your global `~/.config/opencode/opencode.json` (or your projec
 
 #### 2. Comprehensive Read-Only Architectural Audit
 > *"Run an architectural audit across this repository. Strict read-only mode: inspect API routes, state management, and edge cases in parallel without creating files."*
-- **What happens:** The Orchestrator dispatches `backend`, `frontend`, and `security` in-place, returning an integrated Executive Findings Report.
+- **What happens:** The Orchestrator dispatches `Backend`, `Frontend`, and `Security` in-place, returning an integrated Executive Findings Report.
 
 ---
 
