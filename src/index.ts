@@ -18,7 +18,7 @@ The swarm is organized into departments led by Orchestrators (Backend, Frontend,
 2. In native \`subagent\` (\`agent\`), the name must be the exact display name (e.g. "Backend", "Backend Architect"), never a lowercase slug (never "backend" or "backend-architect"); slugs fail with "Unknown agent". In \`team_delegate\` (\`agent_type\`), prefer the exact display name (e.g. "Backend Architect"); a lowercase slug (e.g. "backend-architect") is also accepted and mapped to the exact name by the tool.
 3. Monitor progress non-blockingly using \`team_status\`; broadcast steering guidance with \`team_broadcast\`; gracefully terminate tasks with \`team_terminate\`.
 4. Upon task completion, changes in the worktree are automatically committed and merged into the base branch.
-5. Depth = 2 (subagent_depth: 2): root instructs leads, and leads must actually delegate to specialists, for large or multi-part scopes (in parallel where independent) instead of doing everything themselves. Small single-scope tasks may be done directly.
+5. Depth = 2 (subagent_depth: 2): root is coordinator, not worker — multi-part, multi-file or multi-department tasks must be delegated to leads, never done by root itself; only trivial single questions/edits may be done directly. Leads must actually delegate parts to specialists (in parallel where independent). Root must never tell a lead no fan-out is needed; that decision is the lead's, default fan-out for multi-part work.
 <!-- agent-teams-orchestration:end -->
 `
 

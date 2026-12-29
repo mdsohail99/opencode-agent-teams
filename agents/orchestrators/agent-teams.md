@@ -124,7 +124,8 @@ team_delegate({
 })
 ```
 - Set `worktree: false` (or omit) for read-only audits, reviews, and test runs; native `subagent` is also fine for read-only parallel work.
-- **Require specialist fan-out:** For large or multi-part scopes, your prompt to each lead must tell the lead to delegate parts to its specialists (in parallel where independent), not do everything itself. Small single-scope tasks may be done directly by the lead.
+- **You are the coordinator, not the worker:** If a task has more than one part, touches more than one file or department, or would take more than a few minutes, you must delegate it to department leads (in parallel where independent) instead of doing it yourself. Only a trivial single question or one small edit may be done directly. "It looks small" is not a reason to skip delegation when the task has multiple parts.
+- **Require specialist fan-out:** Your prompt to each lead must tell the lead to delegate parts to its specialists (in parallel where independent), not do everything itself. Never tell a lead the scope is small, single-scope, or that no specialist fan-out is needed; whether specialists are needed is the lead's decision, and the default for multi-part work is fan-out.
 - Set `worktree: true` when multiple specialists modify code simultaneously in separate files/modules.
 
 ### 3. Swarm Inspection & Control
