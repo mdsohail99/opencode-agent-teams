@@ -71,10 +71,10 @@ In multi-agent swarms, letting specialists or leads call arbitrary peer agents c
    ```text
    ESCALATE: <dept> | WHAT: <need> | WHERE: <file/module> | CONTEXT: <work done + blocker details>
    ```
-3. **The Delegating Agent Resolves:** The root orchestrator (`agent-teams`) acts as the central **Escalation Resolver**:
+3. **The Delegating Agent Resolves:** The root orchestrator (`Agent-Teams`) acts as the central **Escalation Resolver**:
    - It intercepts the escalation without terminating the caller.
    - It checks whether the target department lead is already running (to reuse active session memory) or spawns it inside an isolated Git worktree (`agent/...`).
-   - Once the fix is verified and merged, `agent-teams` hands the context back to the originating lead, allowing it to complete its remaining work seamlessly.
+   - Once the fix is verified and merged, `Agent-Teams` hands the context back to the originating lead, allowing it to complete its remaining work seamlessly.
 
 ---
 
@@ -82,9 +82,9 @@ In multi-agent swarms, letting specialists or leads call arbitrary peer agents c
 
 * **🚀 100% In-Process Native Plugin**: Built directly on `@opencode/plugin@2.6.7` and `@opencode/client@2.6.7`. No external relay daemons, no background servers, no socket tokens, and zero orphaned processes.
 * **🌳 2-Level Hierarchical Swarms (`experimental.subagent_depth = 2`)**: Out-of-the-box support for nested multi-agent trees:
-  * **Depth 0**: Root Orchestrator (`agent-teams`)
+  * **Depth 0**: Root Orchestrator (`Agent-Teams`)
   * **Depth 1**: Department Leads (`Backend`, `Frontend`, `Security`, `QA`, `DevOps`, `AI & Data`)
-  * **Depth 2**: 67 Curated Domain Specialists (`backend-architect`, `api-tester`, `a11y-auditor`, `threat-detection-engineer`, etc.)
+  * **Depth 2**: 67 Curated Domain Specialists (`Backend Architect`, `API Tester`, `Accessibility Auditor`, `Threat Detection Engineer`, etc.)
 * **🛡️ Automated Git Worktree Sandboxing**: Never suffer from file collisions when parallel agents write code. `team_delegate(worktree: true)` creates dedicated branches (`agent/...`), allows the agent to build and test in isolation, auto-commits verified changes, and merges back to your working branch cleanly.
 * **🛠️ Swarm Control Tooling**:
   * `team_delegate`: Dispatch tasks with optional Git worktree sandboxing.
@@ -146,9 +146,9 @@ Add the plugin to your global `~/.config/opencode/opencode.json` (or your projec
    opencode
    ```
 2. **Select Agent-Teams**:
-   * Press **`Ctrl + x`** followed by **`a`**, then select `agent-teams`.
+   * Press **`Ctrl + x`** followed by **`a`**, then select `Agent-Teams`.
    * *Or* press **`Shift + Tab`** to cycle agents.
-   * *Or* mention `@agent-teams` directly in your prompt.
+   * *Or* mention `@Agent-Teams` directly in your prompt.
 
 ### Example Prompts:
 

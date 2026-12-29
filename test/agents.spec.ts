@@ -14,6 +14,7 @@ interface AgentFile {
   frontmatter: string | null
   displayName: string | null
   permissionRefs: string[]
+  denyAll: boolean
 }
 
 async function loadAgents(kind: AgentFile["kind"]): Promise<AgentFile[]> {
@@ -26,7 +27,9 @@ async function loadAgents(kind: AgentFile["kind"]): Promise<AgentFile[]> {
     const frontmatter = match ? match[1] : null
     let displayName: string | null = null
     const permissionRefs: string[] = []
+    let denyAll = false
     if (frontmatter) {
+      denyAll = /^ {4}["']\*["']:\s*deny\s*$/m.test(frontmatter)
       const nameMatch = frontmatter.match(/^name:\s*(.+?)\s*$/m)
       if (nameMatch) displayName = nameMatch[1].replace(/^["']|["']$/g, "")
       for (const m of frontmatter.matchAll(/^ {4}([^:\s][^:]*):\s*allow\s*$/gm)) {
@@ -34,7 +37,7 @@ async function loadAgents(kind: AgentFile["kind"]): Promise<AgentFile[]> {
         if (ref !== "*") permissionRefs.push(ref)
       }
     }
-    agents.push({ slug: file.replace(/\.md$/, ""), file, kind, frontmatter, displayName, permissionRefs })
+    agents.push({ slug: file.replace(/\.md$/, ""), file, kind, frontmatter, displayName, permissionRefs, denyAll })
   }
   return agents
 }
@@ -102,6 +105,42 @@ export function registerAgentTests(t: Harness): void {
         agent.displayName,
         `${agent.kind}/${agent.file}: map name must exactly equal frontmatter name`,
       )
+    }
+  })
+
+  t.test("agents", "root agent-teams allows exactly the 6 leads plus all 67 specialists", async () => {
+    const orchestrators = await loadAgents("orchestrators")
+    const specialists = await loadAgents("specialists")
+    const root = orchestrators.find((a) => a.slug === "agent-teams")
+    assert.ok(root, "root agent-teams orchestrator must exist")
+    const leads = orchestrators.filter((a) => a.slug !== "agent-teams")
+    assert.equal(leads.length, 6, "exactly 6 department leads")
+    assert.equal(specialists.length, 67, "exactly 67 specialists")
+    const expected = [...leads, ...specialists].map((a) => a.displayName as string).sort()
+    assert.deepEqual(
+      [...root.permissionRefs].sort(),
+      expected,
+      "root must allow exactly the 6 leads + 67 specialists, no more, no less",
+    )
+    assert.equal(root.permissionRefs.length, 73, "root allow count must be 73")
+  })
+
+  t.test("agents", "all 7 orchestrators deny all by default, with no self or peer-lead allows", async () => {
+    const orchestrators = await loadAgents("orchestrators")
+    assert.equal(orchestrators.length, 7, "exactly 7 orchestrators")
+    const leadNames = new Set(
+      orchestrators.filter((a) => a.slug !== "agent-teams").map((a) => a.displayName),
+    )
+    for (const lead of orchestrators) {
+      assert.ok(lead.denyAll, `${lead.file} must contain '*': deny`)
+      assert.ok(
+        !lead.permissionRefs.includes(lead.displayName as string),
+        `${lead.file} must not allow itself`,
+      )
+      if (lead.slug === "agent-teams") continue // root legitimately allows the 6 leads
+      for (const ref of lead.permissionRefs) {
+        assert.ok(!leadNames.has(ref), `${lead.file} must not allow peer lead "${ref}"`)
+      }
     }
   })
 }

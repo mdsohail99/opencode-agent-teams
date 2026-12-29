@@ -2,22 +2,22 @@
 # Department Team-Lead Orchestration (Agent-Teams v2 Pattern)
 
 The agent system is organized into departments, each led by an orchestrator (Department Lead):
-`backend`, `frontend`, `security`, `qa`, `devops`, `ai-data`. 
-The primary entry point is the root orchestrator: `agent-teams`.
+`Backend`, `Frontend`, `Security`, `QA`, `DevOps`, `AI & Data`. 
+The primary entry point is the root orchestrator: `Agent-Teams`.
 
 ## Two Operational Modes:
 1. **Agent-Teams Mode (Primary / Swarm Mode):**
-   `agent-teams` IS the root delegating orchestrator and central **Escalation Resolver**. It receives high-level user requests, fans out work to department leads, catches cross-department escalations, routes blockers to fixer leads, and synthesizes the final consolidated result.
+   `Agent-Teams` IS the root delegating orchestrator and central **Escalation Resolver**. It receives high-level user requests, fans out work to department leads, catches cross-department escalations, routes blockers to fixer leads, and synthesizes the final consolidated result.
 2. **Specialized Single-Lead Mode:**
-   When a user directly invokes a department lead (e.g. `@backend` or `@frontend`), that lead acts as the primary agent for the session and fans out to its domain specialists directly.
+   When a user directly invokes a department lead (e.g. `@Backend` or `@Frontend`), that lead acts as the primary agent for the session and fans out to its domain specialists directly.
 
 ---
 
 ## OpenCode v2 Hierarchical Swarms (`experimental.subagent_depth = 2`)
 OpenCode v2 natively supports nested subagents up to `subagent_depth = 2` (configured in `opencode.json` via `"experimental": { "subagent_depth": 2 }`):
-- **Depth 0 (Root Orchestrator):** `agent-teams` orchestrates high-level departmental workflows, monitors progress, and resolves cross-department blockers.
-- **Depth 1 (Department Leads):** Department Leads (`backend`, `frontend`, `security`, `qa`, `devops`, `ai-data`) receive departmental scopes and dispatch specialists via `team_delegate` or native `subagent` tools.
-- **Depth 2 (Domain Specialists):** 67 domain specialists (e.g. `backend-architect`, `frontend-developer`, `database-optimizer`, `api-tester`, `a11y-auditor`) execute focused implementation, testing, or auditing tasks inside isolated Git worktrees.
+- **Depth 0 (Root Orchestrator):** `Agent-Teams` orchestrates high-level departmental workflows, monitors progress, and resolves cross-department blockers.
+- **Depth 1 (Department Leads):** Department Leads (`Backend`, `Frontend`, `Security`, `QA`, `DevOps`, `AI & Data`) receive departmental scopes and dispatch specialists via `team_delegate` or native `subagent` tools.
+- **Depth 2 (Domain Specialists):** 67 domain specialists (e.g. `Backend Architect`, `Frontend Developer`, `Database Optimizer`, `API Tester`, `Accessibility Auditor`) execute focused implementation, testing, or auditing tasks inside isolated Git worktrees.
 
 ---
 
@@ -35,19 +35,19 @@ OpenCode v2 natively supports nested subagents up to `subagent_depth = 2` (confi
 - **Escalate Early:** Yield the escalation as soon as the blocker is identified while continuing any unblocked parallel work.
 
 ### Rule 3: The Delegating Agent is the Central Resolver
-When `agent-teams` receives an `ESCALATE: <dept>` result from a lead:
+When `Agent-Teams` receives an `ESCALATE: <dept>` result from a lead:
 1. **Identify the Fixer:** Checks if that department lead is already active in the session registry.
    - If already running: Resumes that lead's existing session with the escalation context.
    - If not running: Spawns the required department lead via `team_delegate` in a dedicated Git worktree.
 2. **One-Writer-Per-Module Discipline:** Never spawn duplicate instances of the same department lead on the same module.
-3. **Context Handoff:** Once the fixing lead verifies the resolution and auto-merges the worktree, `agent-teams` passes the resolution back to the originating lead to complete its blocked work.
+3. **Context Handoff:** Once the fixing lead verifies the resolution and auto-merges the worktree, `Agent-Teams` passes the resolution back to the originating lead to complete its blocked work.
 
 ---
 
 ## Swarm Concurrency & Git Worktree Sandboxing
 
 1. **Parallel Independent Fan-Out:**
-   When independent departmental requirements exist (e.g. Backend API endpoints in `src/routes/` and Frontend UI in `src/components/`), `agent-teams` dispatches both leads concurrently in the same turn.
+   When independent departmental requirements exist (e.g. Backend API endpoints in `src/routes/` and Frontend UI in `src/components/`), `Agent-Teams` dispatches both leads concurrently in the same turn.
 2. **Isolated Git Worktrees (`worktree: true`):**
    Mutating tasks execute in dedicated `agent/<team>-<task_id>` branches within isolated worktrees. Once changes are verified, they are committed and merged back into the base working branch automatically.
 3. **Strict Read-Only Mode (`worktree: false`):**

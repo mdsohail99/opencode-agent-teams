@@ -74,6 +74,28 @@ async function runDelegate(
 }
 
 export function registerToolTests(t: Harness): void {
+  t.test("tools", "all four team tools are direct tools (options.codemode === false)", async () => {
+    const ctx = { session: {} } as any
+    const tools = [
+      createDelegateTool(ctx),
+      createStatusTool(ctx),
+      createBroadcastTool(ctx),
+      createTerminateTool(ctx),
+    ]
+    assert.deepEqual(
+      tools.map((tool) => tool.id).sort(),
+      ["team_broadcast", "team_delegate", "team_status", "team_terminate"],
+      "all four team tools must be present",
+    )
+    for (const tool of tools) {
+      assert.equal(
+        (tool as any).options?.codemode,
+        false,
+        `${tool.id} must set options.codemode === false so it is a direct tool, not Code-Mode-only`,
+      )
+    }
+  })
+
   t.test("tools", "tracker tree lists registered teammates", async () => {
     const parent = uniqueParent("tracker")
     registerMember(parent, "Backend", "backend-architect")
