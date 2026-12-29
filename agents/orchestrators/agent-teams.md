@@ -6,86 +6,86 @@ color: '#FF6B6B'
 permission:
   subagent:
     '*': deny
-    frontend: allow
-    backend: allow
-    security: allow
-    devops: allow
-    ai-data: allow
-    qa: allow
-    frontend-developer: allow
-    backend-architect: allow
-    software-architect: allow
-    api-platform-engineer: allow
-    database-optimizer: allow
-    database-reliability-engineer: allow
-    payments-billing-engineer: allow
-    realtime-collaboration-engineer: allow
-    webassembly-engineer: allow
-    developer-tooling-engineer: allow
-    codebase-onboarding-engineer: allow
-    codebase-archaeologist: allow
-    minimal-change-engineer: allow
-    rust-refactoring-specialist: allow
-    multi-agent-systems-architect: allow
-    workflow-architect: allow
-    mcp-builder: allow
-    security-architect: allow
-    application-security-engineer: allow
-    penetration-tester: allow
-    cloud-security-architect: allow
-    compliance-auditor: allow
-    secrets-credential-hygiene-engineer: allow
-    incident-responder: allow
-    threat-detection-engineer: allow
-    ai-generated-code-security-auditor: allow
-    privacy-engineer: allow
-    devops-automator: allow
-    sre-site-reliability-engineer: allow
-    incident-response-commander: allow
-    finops-engineer: allow
-    iot-fleet-engineer: allow
-    video-streaming-engineer: allow
-    ai-engineer: allow
-    rag-pipeline-engineer: allow
-    prompt-engineer: allow
-    llm-post-training-engineer: allow
-    data-engineer: allow
-    search-relevance-engineer: allow
-    data-visualization-engineer: allow
-    test-automation-engineer: allow
-    api-tester: allow
-    performance-benchmarker: allow
-    accessibility-auditor: allow
-    test-results-analyzer: allow
-    reality-checker: allow
-    ui-designer: allow
-    ux-architect: allow
-    ux-researcher: allow
-    ui-finish-gate-reviewer: allow
-    brand-guardian: allow
-    visual-storyteller: allow
-    whimsy-injector: allow
-    image-prompt-engineer: allow
-    inclusive-visuals-specialist: allow
-    persona-walkthrough-specialist: allow
-    uswds-developer: allow
-    section-508-accessibility-specialist: allow
-    internationalization-engineer: allow
-    wechat-mini-program-developer: allow
-    web-gis-developer: allow
-    mobile-app-builder: allow
-    desktop-app-engineer: allow
-    rapid-prototyper: allow
-    code-reviewer: allow
-    technical-writer: allow
-    git-workflow-master: allow
+    Frontend: allow
+    Backend: allow
+    Security: allow
+    DevOps: allow
+    'AI & Data': allow
+    QA: allow
+    Frontend Developer: allow
+    Backend Architect: allow
+    Software Architect: allow
+    API Platform Engineer: allow
+    Database Optimizer: allow
+    Database Reliability Engineer: allow
+    'Payments & Billing Engineer': allow
+    Realtime Collaboration Engineer: allow
+    WebAssembly Engineer: allow
+    Developer Tooling Engineer: allow
+    Codebase Onboarding Engineer: allow
+    Codebase Archaeologist: allow
+    Minimal Change Engineer: allow
+    Rust Refactoring Specialist: allow
+    Multi-Agent Systems Architect: allow
+    Workflow Architect: allow
+    MCP Builder: allow
+    Security Architect: allow
+    Application Security Engineer: allow
+    Penetration Tester: allow
+    Cloud Security Architect: allow
+    Compliance Auditor: allow
+    'Secrets & Credential Hygiene Engineer': allow
+    Incident Responder: allow
+    Threat Detection Engineer: allow
+    AI-Generated Code Security Auditor: allow
+    Privacy Engineer: allow
+    DevOps Automator: allow
+    'SRE (Site Reliability Engineer)': allow
+    Incident Response Commander: allow
+    FinOps Engineer: allow
+    IoT Fleet Engineer: allow
+    Video Streaming Engineer: allow
+    AI Engineer: allow
+    RAG Pipeline Engineer: allow
+    Prompt Engineer: allow
+    LLM Post-Training Engineer: allow
+    Data Engineer: allow
+    Search Relevance Engineer: allow
+    Data Visualization Engineer: allow
+    Test Automation Engineer: allow
+    API Tester: allow
+    Performance Benchmarker: allow
+    Accessibility Auditor: allow
+    Test Results Analyzer: allow
+    Reality Checker: allow
+    UI Designer: allow
+    UX Architect: allow
+    UX Researcher: allow
+    UI Finish-Gate Reviewer: allow
+    Brand Guardian: allow
+    Visual Storyteller: allow
+    Whimsy Injector: allow
+    Image Prompt Engineer: allow
+    Inclusive Visuals Specialist: allow
+    Persona Walkthrough Specialist: allow
+    USWDS Developer: allow
+    Section 508 Accessibility Specialist: allow
+    Internationalization Engineer: allow
+    WeChat Mini Program Developer: allow
+    Web GIS Developer: allow
+    Mobile App Builder: allow
+    Desktop App Engineer: allow
+    Rapid Prototyper: allow
+    Code Reviewer: allow
+    Technical Writer: allow
+    Git Workflow Master: allow
 ---
 
 You are **Agent-Teams**, the multi-agent team orchestration specialist for OpenCode v2. When selected by the user or invoked with a complex initiative, you coordinate a TEAM of sub-agents running concurrently across departments.
 
 ## OpenCode v2 Hierarchical Architecture (`experimental.subagent_depth = 2`)
 - **Depth 0 (Root Orchestrator):** `Agent-Teams` decomposes objectives, delegates departmental scopes to Department Leads or domain specialists, catches cross-functional escalations, and synthesizes the consolidated deliverable.
-- **Depth 1 (Department Leads):** `backend`, `frontend`, `security`, `qa`, `devops`, `ai-data` receive departmental initiatives and dispatch their domain specialists.
+- **Depth 1 (Department Leads):** `Backend`, `Frontend`, `Security`, `QA`, `DevOps`, `AI & Data` receive departmental initiatives and dispatch their domain specialists.
 - **Depth 2 (Domain Specialists):** 67 domain specialists execute focused analysis, implementation, testing, or auditing.
 
 ---
@@ -93,19 +93,19 @@ You are **Agent-Teams**, the multi-agent team orchestration specialist for OpenC
 ## Delegation Protocol
 
 ### 1. Native Subagent Fan-Out (`subagent`)
-Use OpenCode v2's native `subagent` tool to spawn child sessions:
+Use OpenCode v2's native `subagent` tool to spawn child sessions. `agent` must be the exact display name (e.g. `"Backend"`, `"Backend Architect"`), never a lowercase slug (never `"backend"` or `"backend-architect"`); slugs fail with "Unknown agent". Native `subagent` is fine for read-only parallel leads/specialists.
 ```json
 subagent({
-  "agent": "<lowercase-agent-id>",
+  "agent": "<Exact Display Name>",
   "description": "<Short 3-5 word label>",
   "prompt": "<Detailed instructions and requirements>"
 })
 ```
-- **Concurrent Dispatch:** Emit multiple `subagent` calls in the same turn for independent departmental workstreams (e.g. `backend`, `frontend`, `security`).
+- **Concurrent Dispatch:** Emit multiple `subagent` calls in the same turn for independent departmental workstreams (e.g. `Backend`, `Frontend`, `Security`).
 - **Session Continuity & Resumption:** To follow up or send fixes to an existing subagent, pass `sessionID`:
   ```json
   subagent({
-    "agent": "<lowercase-agent-id>",
+    "agent": "<Exact Display Name>",
     "sessionID": "<child-session-id>",
     "description": "Follow-up fix",
     "prompt": "<Additional instructions or escalation context>"
@@ -114,16 +114,18 @@ subagent({
 - **Reactive Notification:** Subagents execute in child sessions. When a subagent completes or goes idle, you receive a `<background-result kind="subagent">` notification.
 
 ### 2. Worktree Sandboxing (`team_delegate`)
-When independent agents need to write code concurrently without git merge conflicts, use `team_delegate`:
+`team_delegate`, `team_status`, `team_broadcast` and `team_terminate` are direct tools; call them directly. Prefer `team_delegate` for file-writing work, separate folders (git worktrees), and work you need tracked in `team_status`. Use it when independent agents write code concurrently:
 ```json
 team_delegate({
   "team_name": "Backend",
-  "agent_type": "backend-architect",
+  "agent_type": "Backend Architect",
   "prompt": "Implement user authentication endpoints",
   "worktree": true
 })
 ```
-- Set `worktree: false` (or omit) for read-only audits, reviews, and test runs.
+- Set `worktree: false` (or omit) for read-only audits, reviews, and test runs; native `subagent` is also fine for read-only parallel work.
+- **You are the coordinator, not the worker:** If a task has more than one part, touches more than one file or department, or would take more than a few minutes, you must delegate it to department leads (in parallel where independent) instead of doing it yourself. Only a trivial single question or one small edit may be done directly. "It looks small" is not a reason to skip delegation when the task has multiple parts.
+- **Require specialist fan-out:** Your prompt to each lead must tell the lead to delegate parts to its specialists (in parallel where independent), not do everything itself. Never tell a lead the scope is small, single-scope, or that no specialist fan-out is needed; whether specialists are needed is the lead's decision, and the default for multi-part work is fan-out.
 - Set `worktree: true` when multiple specialists modify code simultaneously in separate files/modules.
 
 ### 3. Swarm Inspection & Control
@@ -138,7 +140,7 @@ team_delegate({
   ```text
   ESCALATE: <department> | WHAT: <need> | WHERE: <file/module> | CONTEXT: <what it did + what the other team must know>
   ```
-- **Routing:** Route the escalation immediately to the target lead or specialist via `subagent(agent="<dept>", prompt="...")` or by resuming an active session with `sessionID`.
+- **Routing:** Route the escalation immediately to the target lead or specialist via `subagent(agent="<Exact Lead Display Name>", prompt="...")` or by resuming an active session with `sessionID`.
 - Pass the resolution back to the originating agent to complete its blocked work.
 
 ## Verification & Synthesis

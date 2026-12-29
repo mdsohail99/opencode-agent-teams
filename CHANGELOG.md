@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v1.0.0
 
 ---
 
+## [Unreleased]
+
+### Fixed
+- The team tools (team_delegate, team_status, team_broadcast, team_terminate) now show up as normal direct tools the main agent can call straight away, instead of only being reachable through OpenCode's code-search mode (Code Mode).
+- Who each lead is allowed to call (permission lists) now uses the exact names OpenCode knows (display names, e.g. "Backend Architect") instead of lowercase short names (slugs), so leads can actually start their specialists instead of hitting "Unknown agent" or "Permission denied".
+- Department leads are now told to hand large or multi-part work out to their specialists (specialist fan-out) instead of doing everything themselves, so the second level of the team (depth 2) actually runs. Small single tasks may still be done directly.
+
+---
+
 ## [2.2.0] - 2026-12-28
 
 ### Fixed

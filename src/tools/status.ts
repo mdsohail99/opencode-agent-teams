@@ -12,6 +12,7 @@ export function createStatusTool(ctx: Plugin.Context) {
   return {
     id: "team_status",
     name: "team_status",
+    options: { codemode: false },
     description:
       "Inspect current progress, deliverables, active git worktrees, and hierarchy of all teammates in the swarm.",
     input: StatusInput,

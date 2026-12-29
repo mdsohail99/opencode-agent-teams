@@ -14,6 +14,7 @@ export function createTerminateTool(ctx: Plugin.Context) {
   return {
     id: "team_terminate",
     name: "team_terminate",
+    options: { codemode: false },
     description:
       "Gracefully abort/terminate a running teammate and trigger git worktree cleanup.",
     input: TerminateInput,

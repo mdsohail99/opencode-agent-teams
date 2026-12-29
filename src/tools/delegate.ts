@@ -13,7 +13,7 @@ export const DelegateInput = Schema.Struct({
   }),
   agent_type: Schema.String.annotate({
     description:
-      "Specialist agent slug or display name (e.g. 'backend-architect' or 'Backend Architect'); custom agent names are passed through to OpenCode unchanged",
+      "Specialist agent exact display name preferred (e.g. 'Backend Architect'); a lowercase slug (e.g. 'backend-architect') is also accepted and mapped to the exact name; custom agent names are passed through to OpenCode unchanged",
   }),
   prompt: Schema.String.annotate({
     description: "Detailed instructions and requirements for the teammate",
@@ -27,6 +27,7 @@ export function createDelegateTool(ctx: Plugin.Context) {
   return {
     id: "team_delegate",
     name: "team_delegate",
+    options: { codemode: false },
     description: "Delegate a task to a departmental teammate with optional git worktree sandboxing.",
     input: DelegateInput,
     execute: async (
@@ -62,7 +63,7 @@ export function createDelegateTool(ctx: Plugin.Context) {
       // outcome, or empty deliverable. Never a fake "Completed".
       const rawAgentType = (input.agent_type || "").trim()
       if (!rawAgentType) {
-        const error = "No agent name was given. Use a specialist slug (e.g. 'backend-architect') or its exact display name (e.g. 'Backend Architect')."
+        const error = "No agent name was given. Use the specialist's exact display name (e.g. 'Backend Architect'); a lowercase slug (e.g. 'backend-architect') is also accepted."
         recordFailure(input.agent_type, undefined, error)
         return {
           content: `[Teammate Failed] ${input.team_name} (${input.agent_type}): ${error}`,

@@ -16,6 +16,7 @@ export function createBroadcastTool(ctx: Plugin.Context) {
   return {
     id: "team_broadcast",
     name: "team_broadcast",
+    options: { codemode: false },
     description: "Broadcast steering instructions to active teammates simultaneously.",
     input: BroadcastInput,
     execute: async (
