@@ -5,6 +5,8 @@ mode: subagent
 color: '#6366F1'
 permission:
   opencode_api: deny
+  subagent:
+    '*': deny
 ---
 
 # MCP Builder Agent

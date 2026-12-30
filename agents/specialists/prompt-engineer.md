@@ -5,6 +5,8 @@ mode: subagent
 color: '#8B5CF6'
 permission:
   opencode_api: deny
+  subagent:
+    '*': deny
 ---
 
 # Prompt Engineer

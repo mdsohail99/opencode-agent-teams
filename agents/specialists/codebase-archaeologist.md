@@ -5,6 +5,8 @@ mode: subagent
 color: '#F59E0B'
 permission:
   opencode_api: deny
+  subagent:
+    '*': deny
 ---
 
 # Codebase Archaeologist Agent Personality

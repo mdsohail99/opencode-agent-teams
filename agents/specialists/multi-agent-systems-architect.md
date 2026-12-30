@@ -5,6 +5,8 @@ mode: subagent
 color: '#00FFFF'
 permission:
   opencode_api: deny
+  subagent:
+    '*': deny
 ---
 
 # 🕸️ Multi-Agent Systems Architect Agent

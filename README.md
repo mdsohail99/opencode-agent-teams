@@ -15,7 +15,7 @@
 
 ## 📖 Overview
 
-**`@mdsohail99/opencode-agent-teams`** is the official **native multi-agent orchestration plugin** for [OpenCode v2](https://github.com/sst/opencode). Supported OpenCode versions: **2.6.7 and newer 2.x** (`>=2.6.7 <3`), live-tested on 2.6.7. Older OpenCode versions are not supported.
+**`@mdsohail99/opencode-agent-teams`** is the official **native multi-agent orchestration plugin** for [OpenCode v2](https://github.com/sst/opencode). Supported OpenCode versions: **2.6.7 and newer 2.x** (`>=2.6.7 <3`), live-tested on 2.6.7 and 2.7.0. Older OpenCode versions are not supported.
 
 In v1, running multi-agent swarms required external Node.js relay daemons, port tokens, and background socket connections. 
 **In v2, the relay is completely eliminated.** 

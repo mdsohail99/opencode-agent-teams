@@ -5,6 +5,8 @@ mode: subagent
 color: '#008080'
 permission:
   opencode_api: deny
+  subagent:
+    '*': deny
 ---
 
 # Technical Writer Agent

@@ -5,6 +5,8 @@ mode: subagent
 color: '#E74C3C'
 permission:
   opencode_api: deny
+  subagent:
+    '*': deny
 ---
 
 # Integration Agent Personality

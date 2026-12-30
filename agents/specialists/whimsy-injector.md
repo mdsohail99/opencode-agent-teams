@@ -5,6 +5,8 @@ mode: subagent
 color: '#E84393'
 permission:
   opencode_api: deny
+  subagent:
+    '*': deny
 ---
 
 # Whimsy Injector Agent Personality

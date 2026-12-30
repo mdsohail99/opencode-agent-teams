@@ -5,6 +5,8 @@ mode: subagent
 color: '#9B59B6'
 permission:
   opencode_api: deny
+  subagent:
+    '*': deny
 ---
 
 # Visual Storyteller Agent

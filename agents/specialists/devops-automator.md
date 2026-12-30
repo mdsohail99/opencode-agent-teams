@@ -5,6 +5,8 @@ mode: subagent
 color: '#F39C12'
 permission:
   opencode_api: deny
+  subagent:
+    '*': deny
 ---
 
 # DevOps Automator Agent Personality

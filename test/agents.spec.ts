@@ -153,4 +153,12 @@ export function registerAgentTests(t: Harness): void {
       )
     }
   })
+
+  t.test("agents", "all 67 specialists deny subagents (no general bypass)", async () => {
+    const specialists = await loadAgents("specialists")
+    for (const a of specialists) {
+      assert.ok(a.denyAll, `${a.file} must deny subagents`)
+      assert.equal(a.permissionRefs.length, 0, `${a.file} must not allow any subagent`)
+    }
+  })
 }

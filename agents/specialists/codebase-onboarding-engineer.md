@@ -5,6 +5,8 @@ mode: subagent
 color: '#008080'
 permission:
   opencode_api: deny
+  subagent:
+    '*': deny
 ---
 
 # Codebase Onboarding Engineer Agent

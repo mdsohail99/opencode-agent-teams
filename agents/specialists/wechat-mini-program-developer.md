@@ -5,6 +5,8 @@ mode: subagent
 color: '#2ECC71'
 permission:
   opencode_api: deny
+  subagent:
+    '*': deny
 ---
 
 # WeChat Mini Program Developer Agent Personality

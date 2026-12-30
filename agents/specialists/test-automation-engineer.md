@@ -5,6 +5,8 @@ mode: subagent
 color: '#6B7280'
 permission:
   opencode_api: deny
+  subagent:
+    '*': deny
 ---
 
 # Test Automation Engineer

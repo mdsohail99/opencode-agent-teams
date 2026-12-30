@@ -5,6 +5,8 @@ mode: subagent
 color: '#3498DB'
 permission:
   opencode_api: deny
+  subagent:
+    '*': deny
 ---
 
 # ♿ Section 508 Accessibility Specialist
