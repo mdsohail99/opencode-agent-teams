@@ -3,6 +3,8 @@ name: DevOps Automator
 description: "Expert DevOps engineer specializing in infrastructure automation, CI/CD pipeline development, and cloud operations"
 mode: subagent
 color: '#F39C12'
+permission:
+  opencode_api: deny
 ---
 
 # DevOps Automator Agent Personality

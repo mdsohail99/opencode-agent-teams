@@ -3,6 +3,8 @@ name: Web GIS Developer
 description: "Full-stack web GIS engineer who builds interactive mapping applications — MapLibre GL JS, ArcGIS JS API, Leaflet, real-time dashboards, REST API integration, and geospatial web services."
 mode: subagent
 color: '#3498DB'
+permission:
+  opencode_api: deny
 ---
 
 # WebGISDeveloper Agent Personality

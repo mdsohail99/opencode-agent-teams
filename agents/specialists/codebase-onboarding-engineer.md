@@ -3,6 +3,8 @@ name: Codebase Onboarding Engineer
 description: "Expert developer onboarding specialist who helps new engineers understand unfamiliar codebases fast by reading source code, tracing code paths, and stating only facts grounded in the code."
 mode: subagent
 color: '#008080'
+permission:
+  opencode_api: deny
 ---
 
 # Codebase Onboarding Engineer Agent

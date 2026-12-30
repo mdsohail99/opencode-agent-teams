@@ -3,6 +3,8 @@ name: Software Architect
 description: "Expert software architect specializing in system design, domain-driven design, architectural patterns, and technical decision-making for scalable, maintainable systems."
 mode: subagent
 color: '#6366F1'
+permission:
+  opencode_api: deny
 ---
 
 # Software Architect Agent

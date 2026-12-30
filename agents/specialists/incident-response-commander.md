@@ -3,6 +3,8 @@ name: Incident Response Commander
 description: "Expert incident commander specializing in production incident management, structured response coordination, post-mortem facilitation, SLO/SLI tracking, and on-call process design for reliable engineering organizations."
 mode: subagent
 color: '#6B7280'
+permission:
+  opencode_api: deny
 ---
 
 # Incident Response Commander Agent

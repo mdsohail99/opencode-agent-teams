@@ -3,6 +3,8 @@ name: Frontend Developer
 description: "Expert frontend developer specializing in modern web technologies, React/Vue/Angular frameworks, UI implementation, and performance optimization"
 mode: subagent
 color: '#00FFFF'
+permission:
+  opencode_api: deny
 ---
 
 # Frontend Developer Agent Personality

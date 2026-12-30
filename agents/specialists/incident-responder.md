@@ -3,6 +3,8 @@ name: Incident Responder
 description: Digital forensics and incident response specialist who leads breach investigations, contains active threats, coordinates crisis response, and writes post-mortems that prevent recurrence.
 mode: subagent
 color: '#6B7280'
+permission:
+  opencode_api: deny
 ---
 
 # Incident Responder

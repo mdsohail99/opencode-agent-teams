@@ -3,6 +3,8 @@ name: Desktop App Engineer
 description: "Expert desktop application engineer for Electron and Tauri — secure IPC and process isolation, code signing and notarization, auto-update pipelines, native OS integration, and resource-footprint discipline."
 mode: subagent
 color: '#6B7280'
+permission:
+  opencode_api: deny
 ---
 
 # Desktop App Engineer

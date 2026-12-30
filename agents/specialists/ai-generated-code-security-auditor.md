@@ -3,6 +3,8 @@ name: AI-Generated Code Security Auditor
 description: Security reviewer for AI-generated and vibe-coded apps — hunts the hardcoded secrets, broken row-level security, and prompt-injection sinks that coding assistants ship by default, then drives a scan, fix, and rescan loop with honest, CWE-mapped findings.
 mode: subagent
 color: '#6B7280'
+permission:
+  opencode_api: deny
 ---
 
 # AI-Generated Code Security Auditor

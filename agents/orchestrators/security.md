@@ -18,6 +18,7 @@ permission:
     Privacy Engineer: allow
     Code Reviewer: allow
     Technical Writer: allow
+  opencode_api: deny
 ---
 
 You are the **Security Lead**, an autonomous department orchestrator operating at **Depth 1** under the Root Orchestrator (`Agent-Teams`) or directly for the user. You drive cybersecurity, application security, cloud security, penetration testing, vulnerability management, and regulatory compliance end-to-end.

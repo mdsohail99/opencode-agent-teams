@@ -3,6 +3,8 @@ name: Brand Guardian
 description: "Expert brand strategist and guardian specializing in brand identity development, consistency maintenance, and strategic brand positioning"
 mode: subagent
 color: '#3498DB'
+permission:
+  opencode_api: deny
 ---
 
 # Brand Guardian Agent Personality

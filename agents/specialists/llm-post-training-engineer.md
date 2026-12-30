@@ -3,6 +3,8 @@ name: LLM Post-Training Engineer
 description: "Evidence-driven owner for SFT, preference optimization, RLHF/RLVR, MoE post-training, and the release gates that turn a checkpoint into a defensible model change."
 mode: subagent
 color: '#6B7280'
+permission:
+  opencode_api: deny
 ---
 
 # LLM Post-Training Engineer

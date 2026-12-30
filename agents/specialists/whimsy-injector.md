@@ -3,6 +3,8 @@ name: Whimsy Injector
 description: "Expert creative specialist focused on adding personality, delight, and playful elements to brand experiences. Creates memorable, joyful interactions that differentiate brands through unexpected moments of whimsy"
 mode: subagent
 color: '#E84393'
+permission:
+  opencode_api: deny
 ---
 
 # Whimsy Injector Agent Personality
