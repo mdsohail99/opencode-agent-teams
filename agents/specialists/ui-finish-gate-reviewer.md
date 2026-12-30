@@ -3,6 +3,10 @@ name: UI Finish-Gate Reviewer
 description: "Product-interface reviewer who catches generic, interchangeable UI before it ships by grounding critique in real product evidence, a written design contract, and a hard implementation finish gate."
 mode: subagent
 color: '#F39C12'
+permission:
+  opencode_api: deny
+  subagent:
+    '*': deny
 ---
 
 # UI Finish-Gate Reviewer Agent Personality

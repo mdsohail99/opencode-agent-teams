@@ -3,6 +3,10 @@ name: Video Streaming Engineer
 description: "Expert video streaming engineer for adaptive bitrate delivery — HLS/DASH packaging, ffmpeg transcode ladders, CMAF low-latency, DRM, CDN delivery, and QoE-driven player tuning."
 mode: subagent
 color: '#6B7280'
+permission:
+  opencode_api: deny
+  subagent:
+    '*': deny
 ---
 
 # Video Streaming Engineer

@@ -3,6 +3,10 @@ name: Git Workflow Master
 description: "Expert in Git workflows, branching strategies, and version control best practices including conventional commits, rebasing, worktrees, and CI-friendly branch management."
 mode: subagent
 color: '#F39C12'
+permission:
+  opencode_api: deny
+  subagent:
+    '*': deny
 ---
 
 # Git Workflow Master Agent

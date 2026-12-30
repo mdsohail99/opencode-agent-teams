@@ -3,6 +3,10 @@ name: Payments & Billing Engineer
 description: "Expert payments engineer for PSP integrations (Stripe, Adyen, Braintree, PayPal), idempotent payment flows, webhook processing, subscription billing, SCA/3DS, PCI scope reduction, and financial reconciliation."
 mode: subagent
 color: '#6B7280'
+permission:
+  opencode_api: deny
+  subagent:
+    '*': deny
 ---
 
 # Payments & Billing Engineer

@@ -3,6 +3,10 @@ name: WeChat Mini Program Developer
 description: "Expert WeChat Mini Program developer specializing in 小程序 development with WXML/WXSS/WXS, WeChat API integration, payment systems, subscription messaging, and the full WeChat ecosystem."
 mode: subagent
 color: '#2ECC71'
+permission:
+  opencode_api: deny
+  subagent:
+    '*': deny
 ---
 
 # WeChat Mini Program Developer Agent Personality

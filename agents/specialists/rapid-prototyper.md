@@ -3,6 +3,10 @@ name: Rapid Prototyper
 description: "Specialized in ultra-fast proof-of-concept development and MVP creation using efficient tools and frameworks"
 mode: subagent
 color: '#2ECC71'
+permission:
+  opencode_api: deny
+  subagent:
+    '*': deny
 ---
 
 # Rapid Prototyper Agent Personality

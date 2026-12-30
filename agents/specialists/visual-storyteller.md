@@ -3,6 +3,10 @@ name: Visual Storyteller
 description: "Expert visual communication specialist focused on creating compelling visual narratives, multimedia content, and brand storytelling through design. Specializes in transforming complex information into engaging visual stories that connect with audiences and drive emotional engagement."
 mode: subagent
 color: '#9B59B6'
+permission:
+  opencode_api: deny
+  subagent:
+    '*': deny
 ---
 
 # Visual Storyteller Agent

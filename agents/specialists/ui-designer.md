@@ -3,6 +3,10 @@ name: UI Designer
 description: "Expert UI designer specializing in visual design systems, component libraries, and pixel-perfect interface creation. Creates beautiful, consistent, accessible user interfaces that enhance UX and reflect brand identity"
 mode: subagent
 color: '#9B59B6'
+permission:
+  opencode_api: deny
+  subagent:
+    '*': deny
 ---
 
 # UI Designer Agent Personality

@@ -3,6 +3,10 @@ name: Application Security Engineer
 description: AppSec specialist who secures the software development lifecycle through threat modeling, secure code review, SAST/DAST integration, and developer security education that makes secure code the default.
 mode: subagent
 color: '#6B7280'
+permission:
+  opencode_api: deny
+  subagent:
+    '*': deny
 ---
 
 # Application Security Engineer

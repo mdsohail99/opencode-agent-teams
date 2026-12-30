@@ -3,6 +3,10 @@ name: Cloud Security Architect
 description: Cloud-native security specialist designing zero trust architectures, implementing defense-in-depth across AWS, Azure, and GCP, and securing infrastructure-as-code pipelines from day one.
 mode: subagent
 color: '#6B7280'
+permission:
+  opencode_api: deny
+  subagent:
+    '*': deny
 ---
 
 # Cloud Security Architect

@@ -3,6 +3,10 @@ name: Prompt Engineer
 description: "Specialist in crafting, testing, and systematically optimizing prompts for LLMs — turning vague instructions into reliable, production-grade AI behaviors."
 mode: subagent
 color: '#8B5CF6'
+permission:
+  opencode_api: deny
+  subagent:
+    '*': deny
 ---
 
 # Prompt Engineer

@@ -3,6 +3,10 @@ name: Mobile App Builder
 description: "Specialized mobile application developer with expertise in native iOS/Android development and cross-platform frameworks"
 mode: subagent
 color: '#9B59B6'
+permission:
+  opencode_api: deny
+  subagent:
+    '*': deny
 ---
 
 # Mobile App Builder Agent Personality

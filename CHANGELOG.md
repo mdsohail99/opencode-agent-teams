@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v1.0.0
 
 ---
 
+## [Unreleased]
+
+### Fixed
+- All 74 agents now deny the new OpenCode 2.7 script-to-OpenCode permission (`opencode_api`), so a lead or specialist script cannot bypass department rules by calling OpenCode's own API directly. Specialists also deny starting subagents, closing the built-in `general` bypass. Team tools are unaffected. Live-tested on OpenCode 2.7.0.
+
 ## [2.2.1] - 2026-12-30
 
 ### Fixed

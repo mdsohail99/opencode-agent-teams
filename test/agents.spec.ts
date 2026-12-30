@@ -143,4 +143,22 @@ export function registerAgentTests(t: Harness): void {
       }
     }
   })
+
+  t.test("agents", "all 74 agents deny opencode_api (OpenCode 2.7 script API escape)", async () => {
+    const all = [...(await loadAgents("orchestrators")), ...(await loadAgents("specialists"))]
+    for (const a of all) {
+      assert.ok(
+        /^ {2}opencode_api:\s*deny\s*$/m.test(a.frontmatter ?? ""),
+        `${a.file} must deny opencode_api`,
+      )
+    }
+  })
+
+  t.test("agents", "all 67 specialists deny subagents (no general bypass)", async () => {
+    const specialists = await loadAgents("specialists")
+    for (const a of specialists) {
+      assert.ok(a.denyAll, `${a.file} must deny subagents`)
+      assert.equal(a.permissionRefs.length, 0, `${a.file} must not allow any subagent`)
+    }
+  })
 }
